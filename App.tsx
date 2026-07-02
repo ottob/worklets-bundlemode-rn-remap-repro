@@ -1,11 +1,15 @@
+import './global.css'
 import { useEffect } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
   withTiming,
 } from 'react-native-reanimated'
+import { Uniwind } from 'uniwind'
+
+Uniwind.setTheme('light')
 
 export default function App() {
   const progress = useSharedValue(0)
@@ -19,16 +23,12 @@ export default function App() {
     opacity: 0.3 + progress.value * 0.7,
   }))
 
+  // `View`/`Text` are imported from 'react-native' but resolved to `uniwind/components`
+  // by uniwind's Metro resolver (that's the rewrite that collides with Bundle Mode).
   return (
-    <View style={styles.container}>
-      <Animated.View style={[styles.box, animatedStyle]} />
-      <Text style={styles.text}>Worklets Bundle Mode + react-native remap</Text>
+    <View className="flex-1 items-center justify-center gap-6">
+      <Animated.View className="h-32 w-32 rounded-2xl bg-orange-500" style={animatedStyle} />
+      <Text className="text-base">Worklets Bundle Mode + uniwind</Text>
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 24 },
-  box: { width: 120, height: 120, borderRadius: 16, backgroundColor: '#FF581E' },
-  text: { fontSize: 16 },
-})
